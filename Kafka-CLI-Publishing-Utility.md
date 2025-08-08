@@ -1,0 +1,79 @@
+# Welcome
+
+This repo contains a simple command line utility written in Java. It is designed to run continuously monitoring a directory and publishing the contents of each file to a Kafka topic. It was primarily designed with the intention of making it easy for developers to push files to Kafka while testing a consumer application.
+
+# Running Apache Kafka using containers
+
+## The Compose file
+These instructions will provide the basic steps to running [Kafka](https://kafka.apache.org) using [Podman](https://podman.io). It will be assumed that Podman Desktop, Podman and Podman Compose are setup and installed. 
+
+A docker compose file was created using GitHub Copilot. It is focused on running a Kafka cluster locally for testing Kafka applications. It starts zookeeper and a cluster with 3 brokers. The file `kafka-cluster-compose.yml` is stored under `src/main/kafka` 
+
+Note: after trying to use `cp-kafka:latest` there were several issues including using KRaft over Zookeeper and setting up `KAFKA_PROCESS_ROLES` and `CLUSTER_ID`. After working through that with Copilot, we used `cp-kafka:7.5.3`.
+
+## Running everything
+Start the podman engine
+
+```shell
+podman machine start
+```
+
+Start Kafka 
+Note: On macOS the Podman Compose via Podman Desktop will delegate to the standard Docker Compose binary for compatibility.  
+
+```shell
+podman compose --file kafka-cluster-compose.yml up -d
+
+[+] Running 5/5
+ ✔ Container zookeeper  Started                                                                                                                
+ ✔ Container kafka1     Started                                                                                                                     
+ ✔ Container kafka2     Started                                                                                                                     
+ ✔ Container kafka3     Started                                                                                                                     
+```
+
+Checking the containers
+
+```shell
+podman ps -a
+```
+They should all report a status of Up
+
+Accessing the logs
+
+```shell
+podman logs kafka1
+```
+
+## Running Kafka CLI 
+
+We can install the Kafka CLI tools locally
+
+```shell
+    brew install kafka
+```
+
+Rather than install the Kafka CLI locally, we can also run Kafka commands on one of the brokers.
+That can be done via an interactive bash 
+
+```shell
+podman exec -it kafka1 bash
+```
+
+
+### Listing the topics
+
+```shell
+kafka-topics --list --bootstrap-server localhost:9092
+```
+
+### Creating a topic
+
+This will create the topic `foo` with 3 partitions 
+
+``` shell
+kafka-topics --create \
+ --bootstrap-server localhost:9092 \
+ --partitions 3 --replication-factor 1 \
+ --topic foo
+```
+
