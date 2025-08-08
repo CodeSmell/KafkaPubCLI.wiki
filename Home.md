@@ -3,13 +3,12 @@
 This repo contains a simple command line utility written in Java. It is designed to run continuously monitoring a directory and publishing the contents of each file to a Kafka topic. It was primarily designed with the intention of making it easy for developers to push files to Kafka while testing a consumer application.
 
 # Running Apache Kafka using containers
-
-## The Compose file
 These instructions will provide the basic steps to running [Kafka](https://kafka.apache.org) using [Podman](https://podman.io). It will be assumed that Podman Desktop, Podman and Podman Compose are setup and installed. 
 
-A docker compose file was created using GitHub Copilot. It is focused on running a Kafka cluster locally for testing Kafka applications. It starts zookeeper and a cluster with 3 brokers. The file `kafka-cluster-compose.yml` is stored under `src/main/kafka` 
+## The Compose file
+A docker compose file was created using GitHub Copilot chat. The intent was to run a Kafka cluster locally for testing Kafka applications. It starts zookeeper and a cluster with 3 brokers. The file `kafka-cluster-compose.yml` is stored under `src/main/kafka` 
 
-Note: after trying to use `cp-kafka:latest` there were several issues including using KRaft over Zookeeper and setting up `KAFKA_PROCESS_ROLES` and `CLUSTER_ID`. After working through that with Copilot, we used `cp-kafka:7.5.3`.
+Note: after trying to use `cp-kafka:latest` there were several issues including using KRaft over Zookeeper and setting up `KAFKA_PROCESS_ROLES` and `CLUSTER_ID`. After working through that in Copilot chat it recommended using `cp-kafka:7.5.3`. Overall there were several issues with the compose file that was proposed by Copilot. It made several efforts to debug the issues in an iterative fashion. Eventually I ended up abandoning the version offered by Copilot and moved to working with something based on [the docker-compose.yml in the Confluent repo](https://github.com/confluentinc/cp-all-in-one/blob/7.5.3-post/cp-all-in-one/docker-compose.yml)
 
 ## Running everything
 Start the podman engine
