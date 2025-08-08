@@ -1,4 +1,4 @@
-# Welcome
+# Welcome to the Kafka CLI Publishing Utility
 
 This repo contains a simple command line utility written in Java. It is designed to run continuously monitoring a directory and publishing the contents of each file to a Kafka topic. It was primarily designed with the intention of making it easy for developers to push files to Kafka while testing a consumer application.
 
