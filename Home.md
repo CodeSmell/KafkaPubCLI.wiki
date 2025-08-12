@@ -59,6 +59,31 @@ Accessing the logs
 podman logs kafka1
 ```
 
+### Stopping the containers and data persistence
+The containers can be stopped via Podman Desktop. 
+They can also be stopped via the command line
+
+Using `stop` will allow the data written to the topics to survive restarts
+
+```shell
+podman compose --file kafka-compose.yml stop
+```
+
+Then use 
+```shell
+podman compose --file kafka-compose.yml start
+```
+
+If using `down` the data will not survive the restart
+
+```shell
+podman compose --file kafka-compose.yml down
+```
+Then use 
+```shell
+podman compose --file kafka-compose.yml up -d
+```
+
 ## Running Kafka CLI 
 
 We can install the Apache Kafka CLI tools locally. This is the easiest way to run various commands against the broker(s).
