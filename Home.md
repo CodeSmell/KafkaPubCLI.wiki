@@ -34,6 +34,10 @@ A docker compose file was created using GitHub Copilot chat. The intent was to r
 
 Note: after trying to use `cp-kafka:latest` there were several issues including using KRaft over Zookeeper and setting up `KAFKA_PROCESS_ROLES` and `CLUSTER_ID`. After working through that in Copilot chat it recommended using `cp-kafka:7.5.3`. Overall there were several issues with the compose file that was proposed by Copilot. It made several efforts to debug the issues in an iterative fashion. Eventually I ended up abandoning the version offered by Copilot and moved to working with something based on [the docker-compose.yml in the Confluent repo](https://github.com/confluentinc/cp-all-in-one/blob/7.5.3-post/cp-all-in-one/docker-compose.yml)
 
+Note: After playing with a new compose file, it was verified with ChatGPT to see what it would recommend. 
+It suggested setting `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR` and `KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR` to 3. 
+It also fixed the `KAFKA_LISTENERS` and `KAFKA_ADVERTISED_LISTENERS` setup that Copilot had trouble with. 
+
 This can be started as follows:
 ```shell
 podman compose --file kafka-cluster-compose.yml up -d
@@ -116,6 +120,8 @@ kafka-topics --create \
  --partitions 3 --replication-factor 1 \
  --topic foo
 ```
+
+Note: if using the cluster we can set the replication factor to 3
 
 ### Publishing a message to the topic
 The utility in this repo will be used to publish messages. The Kafka CLI tool is just being used to verify everything is working
